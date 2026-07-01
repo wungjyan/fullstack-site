@@ -9,6 +9,8 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { PrismaModule } from './prisma/prisma.module';
+import { RedisModule } from './redis/redis.module';
+import { EmailModule } from './email/email.module';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -24,6 +26,8 @@ const isProduction = process.env.NODE_ENV === 'production';
       useFactory: createWinstonOptions,
     }),
     PrismaModule,
+    RedisModule,
+    EmailModule,
   ],
   controllers: [AppController],
   providers: [
