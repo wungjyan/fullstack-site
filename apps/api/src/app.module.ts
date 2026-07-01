@@ -8,6 +8,7 @@ import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import { PrismaModule } from './prisma/prisma.module';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -22,6 +23,7 @@ const isProduction = process.env.NODE_ENV === 'production';
       inject: [ConfigService],
       useFactory: createWinstonOptions,
     }),
+    PrismaModule,
   ],
   controllers: [AppController],
   providers: [
